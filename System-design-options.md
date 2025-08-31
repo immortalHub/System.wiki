@@ -2,6 +2,7 @@
 ### Microservices vs Monolith
 **Alternatives considered:**
 Monolith and Modular Monolith
+
 **Prons**
 Each service can be deployed and scale seperatly
 Can be developed by multiple seperate teams

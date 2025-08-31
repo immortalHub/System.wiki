@@ -1,11 +1,11 @@
 
 ### Microservices vs Monolith
-Alternatives considered
+**Alternatives considered:**
 Monolith and Modular Monolith
-Prons
+**Prons**
 Each service can be deployed and scale seperatly
 Can be developed by multiple seperate teams
-Cons
+**Cons**
 More complexity: Service Discovery، Message Broker
 More devops cost
 

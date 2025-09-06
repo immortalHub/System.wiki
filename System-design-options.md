@@ -1,7 +1,10 @@
 ### Microservices vs Monolith
 Alternatives considered: Monolith and Modular Monolith
+
 Prons. Each service can be deployed and scale seperately Can be developed by multiple seperate teams
+
 Cons. More complexity: Service Discovery، Message Broker - More devOps cost
+
 For a startup/MVP => Monolith (faster development speed, simpler deployment, easier debugging, and the fact that the problems of a microservice architecture (network latency, distributed data, complex orchestration) are unnecessary overhead at this stage.)
 For a large-scale system => Microservices (independent scaling of services (e.g., the mapping service needs to scale differently than the payment service), team autonomy, fault isolation, and technology heterogeneity.)
 ++ Mentioning the **strangler fig pattern** as a strategy for eventually breaking a monolith into microservices when the need arises.

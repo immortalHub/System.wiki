@@ -3,6 +3,8 @@ Press Ctrl + ` (backtick) to open the terminal
 dotnet new console -n HelloWorld
 dotnet new webapi -n HelloWorld
 cd HelloWorld
+***
+
 
 dotnet new webapi -n MyFirstAuthApp --no-restore --force
 cd MyFirstAuthApp

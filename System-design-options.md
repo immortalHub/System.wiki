@@ -72,12 +72,18 @@ Cons: complexity in invalidating
 
 ###  Fanout-on-Write (Pre-computed Feed) over Fanout-on-Read
 "Fanout-on-Write" or "Push" model
+Fast reads and  Slow, expensive writes
 In feed service (Instagram) => When a user creates a post, the system will immediately push the post ID into the pre-computed feed caches of all their followers.
 "Fanout-on-Read" model (dynamically fetching the posts from all people a user follows and ranking them on every request) becomes prohibitively slow and expensive for users with many followings.
+Fast writes and  Very slow, expensive reads
+The Hybrid Approach:
+for celebrities with huge followers =>  Pull model 
+for users who follow thousands => Push model
 
+# Media
 ### CDN and Object Storage for Media
 Serving media (images, videos) directly from our application servers is consuming excessive bandwidth, I/O, and CPU, limiting our ability to scale and serve dynamic content efficiently.
-upload all user media to a cloud-based object storage service (e.g., AWS S3) and serve it to users through a Content Delivery Network (CDN).
+upload all user media to a cloud-based object storage service (e.g., AWS S3, Google Cloud Storage, Azure Blob Storage) and serve it to users through a Content Delivery Network (CDN like like CloudFront or Cloudflare). to reduce latency and offload traffic from the origin storage
 Prons. Massively improves performance 
 Cons. Introduces an external dependency
 
@@ -86,6 +92,9 @@ Videos are encoded in multiple resolutions/bitrates. The client adapts based on 
 Alternatives considered
 Single format/bitrate → poor experience on slow or very fast networks.
 On-the-fly encoding → high server CPU usage.
+generating multiple thumbnails/resolutions for an app like instagram=> A strong answer might propose a serverless function (e.g., AWS Lambda) triggered upon upload to process the image, rather than doing it on the application server.
+Upload Performance:
+Consideration of direct-to-cloud uploads (e.g., signed URLs) from the client to avoid proxying all data through their backend servers, which is inefficient and expensive.
 
 ### Multi-Region Deployment Strategy for Netflix
 Running all services in a single region (e.g., AWS US-East) creates a single point of failure. Outages, natural disasters, or large-scale network issues in one region would impact the entire service. Additionally, latency for users far from that region would degrade Quality of Experience (QoE).

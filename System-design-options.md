@@ -2,16 +2,28 @@
 Alternatives considered: Monolith and Modular Monolith
 Prons. Each service can be deployed and scale seperately Can be developed by multiple seperate teams
 Cons. More complexity: Service Discovery، Message Broker - More devOps cost
+For a startup/MVP => Monolith (faster development speed, simpler deployment, easier debugging, and the fact that the problems of a microservice architecture (network latency, distributed data, complex orchestration) are unnecessary overhead at this stage.)
+For a large-scale system => Microservices (independent scaling of services (e.g., the mapping service needs to scale differently than the payment service), team autonomy, fault isolation, and technology heterogeneity.)
+++ Mentioning the **strangler fig pattern** as a strategy for eventually breaking a monolith into microservices when the need arises.
 
 ### SQL vs NoSQL
 Combination (Polyglot Persistence): Nosql for real-time Sql for data need consistency like payments 
+(e.g., using SQL for user auth, a graph database for social networks, and a key-value store for caching).
 Alternatives considered: just one 
 Cons: complexity
+SQL (RDBMS) => if the data is highly relational (e.g., user transactions, financial records), requires complex queries, and strong ACID compliance is critical (e.g., for an e-commerce system like Amazon's checkout process).
+NoSQL
+Document Store (e.g., MongoDB): For unstructured data (e.g., user profiles, product catalogs).
+Wide-Column Store (e.g., Cassandra, DynamoDB): For extreme scale and high write throughput (e.g., Uber's trip data, IoT sensor data).
+Key-Value Store (e.g., Redis): For caching sessions, quick lookups, and transient data.
 
 
 ### Communication (sync or async)
-Sync for real-time like matching Sync http or gRpc Async for events and notif
-Authentication
+Synchronous (e.g., REST/gRPC): Chosen for immediate feedback needs (e.g., a user login request, fetching a user's profile).
+Asynchronous (e.g., Message Queues like RabbitMQ/Kafka): Chosen to decouple services, for background processing, and to ensure reliability. Perfect use cases: sending notification emails, processing image uploads, updating multiple services from a single event (e.g., "order placed").
+hybrid approach and use the Example of Uber: A user requesting a ride is a synchronous call to find a driver. But the subsequent processes—notifying the driver, updating trip status, processing payment—are all handled asynchronously via events/messages.
+
+### Authentication
 Oauth2 and JWT token Alternatives considered: simple Api key (unsafe) Session based (server side) not scalable
 
 ### Algorithm (Simple vs AI-based)
@@ -66,9 +78,33 @@ Use safe payment gateways
 Alternatives considered: inside process
 
 ### Cache mng.
+Layers of Caching: Mentioning multiple layers (Client-side CDN, Application Layer (Redis/Memcached), Database-level caching).
+Cache Invalidation Strategy: This is the hardest part. Do they mention TTL, write-through, or write-behind caching? A good answer acknowledges the complexity of keeping the cache fresh.
+Example: For a Netflix-like service, caching popular videos at the CDN edge is non-negotiable for low latency.
+
 For high freq data like user profile Use redis as distributed cache 
 Alternatives considered: no cache( pressure on db) 
 Cons: complexity in invalidating
+
+### State Management (Stateful vs. Stateless Services)
+application services should be stateless (any server can handle any request). Session state should be externalized to a distributed cache (like Redis).
+some services are inherently stateful (e.g., a WebSocket server for a real-time chat feature) and require special session affinity (sticky sessions) strategies, which they should recognize as a compromise to scalability.
+example of Decision:
+We will adopt a stateless design for all primary application services (e.g., API gateways, feed service, user service). Any user-specific state (e.g., session data, authentication tokens, user preferences) will be externalized to a dedicated, distributed data store. For most ephemeral state, we will use Redis as a shared cache. User data will be persisted in the primary database.
+Advantages of stateless
+Horizontal Scalability: we can add or remove instances behind a load balancer to scale with traffic.
+Resilience and Fault Tolerance: If an application server fails, no unique state is lost. This eliminates a single point of failure for user sessions.
+Simplified Deployments and Rolling Updates: Stateless servers can be taken down and brought up without impacting user experience. This simplifies CI/CD pipelines and enables zero-downtime deployments.
+Cons.: Every request now requires at least one network call to an external data store (Redis).The entire system now depends on the availability of the state store (Redis).so use  Redis Sentinel or Redis Cluster.
+
+
+
+# Media
+### CDN and Object Storage for Media
+Serving media (images, videos) directly from our application servers is consuming excessive bandwidth, I/O, and CPU, limiting our ability to scale and serve dynamic content efficiently.
+upload all user media to a cloud-based object storage service (e.g., AWS S3, Google Cloud Storage, Azure Blob Storage) and serve it to users through a Content Delivery Network (CDN like like CloudFront or Cloudflare). to reduce latency and offload traffic from the origin storage
+Prons. Massively improves performance 
+Cons. Introduces an external dependency
 
 ###  Fanout-on-Write (Pre-computed Feed) over Fanout-on-Read
 "Fanout-on-Write" or "Push" model
@@ -79,13 +115,11 @@ Fast writes and  Very slow, expensive reads
 The Hybrid Approach:
 for celebrities with huge followers =>  Pull model 
 for users who follow thousands => Push model
+push model => NoSQL wide-column store like Cassandra or DynamoDB
+pull model => SQL database for the posts and a cache (Redis) for recently accessed feeds
 
-# Media
-### CDN and Object Storage for Media
-Serving media (images, videos) directly from our application servers is consuming excessive bandwidth, I/O, and CPU, limiting our ability to scale and serve dynamic content efficiently.
-upload all user media to a cloud-based object storage service (e.g., AWS S3, Google Cloud Storage, Azure Blob Storage) and serve it to users through a Content Delivery Network (CDN like like CloudFront or Cloudflare). to reduce latency and offload traffic from the origin storage
-Prons. Massively improves performance 
-Cons. Introduces an external dependency
+Pagination and Performance:
+What to look for: Acknowledgment that feeds need to be paginated (e.g., using a cursor-based approach) and that database queries must be efficient (proper indexing on user_id and timestamp).
 
 ### Video Encoding (Formats & Bitrates)
 Videos are encoded in multiple resolutions/bitrates. The client adapts based on available bandwidth.

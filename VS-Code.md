@@ -1,3 +1,8 @@
+ٍExtensions:
+C#
+
+.NET Install Tool
+
 ### Creation:
 Press Ctrl + ` (backtick) to open the terminal
 

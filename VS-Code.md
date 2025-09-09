@@ -1,9 +1,10 @@
-ٍExtensions:
+ٍInstall Extensions:
 C#
 
 .NET Install Tool
 
 ### Creation:
+Ctrl + Shift + P => 
 Press Ctrl + ` (backtick) to open the terminal
 
 dotnet new console -n HelloWorld
@@ -55,3 +56,32 @@ cd MyFirstAuthApp
 code .
 
 dotnet run
+
+## Integrated Terminal Commands
+
+.NET: New Project => dotnet new webapi -n HelloWorld
+
+.NET: Restore Packages =>  dotnet restore
+
+.NET: Build Project=> dotnet build
+
+.NET: Run Project => dotnet run
+
+NET: Run Tests => dotnet test
+
+.NET: Add Package => dotnet add package Newtonsoft.Json
+
+.NET: Add Reference => dotnet add reference ../MyLibrary/MyLibrary.csproj
+
+## Version Control (Git)
+Open Source Control View => Ctrl+Shift+G
+
+Commit All => Ctrl+Enter (in Git panel)
+
+Stage Change=> + (next to file in Git panel)
+
+push => Ctrl+Shift+P -> Git: Push
+
+pull => Ctrl+Shift+P -> Git: Pull
+
+Show Git Output=> Ctrl+Shift+P -> Git: Show Git Output

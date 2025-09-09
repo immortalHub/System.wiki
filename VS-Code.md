@@ -45,6 +45,24 @@ pull => Ctrl+Shift+P -> Git: Pull
 
 Show Git Output=> Ctrl+Shift+P -> Git: Show Git Output
 
+publish local repository commits to a new repository =>
+Copy the Remote URL
+Ctrl+Shift+P=> Git: Add Remote => (Enter) => 
+
+## Git commands
+git init
+
+git add .
+
+git commit -m "Initial commit"
+
+ Add the remote repository (named 'origin')
+git remote add origin https://github.com/your-username/your-repo-name.git
+
+git push -u origin main
+git push --force
+
+remove branch: git branch -d branchName  &   git push origin -d branchName
 
 ### Creation:
 Ctrl + Shift + P => 

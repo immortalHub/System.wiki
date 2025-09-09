@@ -24,3 +24,36 @@ $response = Invoke-RestMethod -Uri $url -Method Get -Headers $headers
 
 ### 4. Display the response
 $response
+
+# Api
+
+app.MapGet("/api/user/get", (int id) =>
+{
+    if (id == 1)
+        return new List<string> { "addr1", "addr2" };
+    else return new List<string>();
+});
+
+app.MapPost("api/user/add", (ResponseDto dto) =>
+{
+    return dto.Id+" added";
+});
+
+app.MapPut("api/user/modify/{id}", (int id ,ResponseDto dto) =>
+{
+    return id+" modified with name "+dto.Name;
+});
+
+app.MapDelete("api/user/delete/{id}", (int id ) =>
+{
+    return id + " deleted";
+});
+
+
+invoke-webrequest -uri https://localhost:7266/api/user/get?id=1
+
+invoke-webrequest -uri https://localhost:7266/api/user/modify/1 -method Put -Body '{"id":2,"name":"sam"}' -ContentType "application/json"
+
+invoke-webrequest -uri https://localhost:7266/api/user/add -method Post -Body '{"id":3,"name":"bob"}' -ContentType "application/json"
+
+invoke-webrequest -uri https://localhost:7266/api/user/delete/1 -method Delete

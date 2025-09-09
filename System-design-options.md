@@ -35,12 +35,17 @@ Asynchronous (e.g., Message Queues like RabbitMQ/Kafka): Chosen to decouple serv
 hybrid approach and use the Example of Uber: A user requesting a ride is a synchronous call to find a driver. But the subsequent processes—notifying the driver, updating trip status, processing payment—are all handled asynchronously via events/messages.
 
 ### Service-to-Service Communication Protocol - gRPC vs HTTP REST
+
 communication protocol for synchronous service-to-service interactions? The primary candidates are:
 
 gRPC: A high-performance, open-source RPC framework using HTTP/2 and Protocol Buffers.
+
 or
+
 HTTP REST with JSON: The traditional web API standard using HTTP/1.1/2 and JSON for data serialization.
+
 internal service-to-service  => gRPC
+
 API needs to be consumed directly by external clients or web browsers => Http
 
 ### Authentication

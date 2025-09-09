@@ -99,3 +99,6 @@ cd MyFirstAuthApp
 code .
 
 dotnet run
+  
+
+Ctrl+K+D => Shift+Alt+F

@@ -16,8 +16,7 @@ $url = "http://localhost:5203/WeatherForecast/getData?id=123"
 
 ### 2. Define the headers. The 'lang' value goes here.
 $headers = @{
-    "lang" = 999  # This is the [FromHeader] parameter
-    "User-Agent" = "PowerShell Script" # Optional but good practice
+    "lang" = 999  
 }
 
 ### 3. Send the GET request

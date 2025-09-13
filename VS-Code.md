@@ -14,6 +14,8 @@ C# Dev Kit
 
 dotnet new console -n HelloWorld
 
+dotnet new web -n SimpleMiddleware
+
 .NET: Restore Packages =>  dotnet restore
 
 .NET: Build Project=> dotnet build
